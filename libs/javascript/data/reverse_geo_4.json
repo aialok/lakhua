@@ -2066,7 +2066,7 @@
     "pincode": "486550"
   },
   "843c969ffffffff": { "city": "Kondasawali", "state": "Chhattisgarh", "district": "Konta Tahsil" },
-  "843c32bffffffff": { "city": "कोइलाबास", "state": "Unknown" },
+  "843c32bffffffff": { "city": "Koilabas", "state": "Unknown" },
   "843d929ffffffff": {
     "city": "Balwara",
     "state": "Madhya Pradesh",
@@ -3539,10 +3539,10 @@
     "pincode": "756046"
   },
   "843c82dffffffff": { "city": "Chhatiguda", "state": "Odisha", "district": "Narala" },
-  "843c1b7ffffffff": { "city": "আগ্রাদ্বিগুন", "state": "Unknown" },
-  "843cf4bffffffff": { "city": "গোদাগাড়ী", "state": "Unknown", "pincode": "6290" },
+  "843c1b7ffffffff": { "city": "Agradigun", "state": "Unknown" },
+  "843cf4bffffffff": { "city": "Godagari", "state": "Unknown", "pincode": "6290" },
   "843c827ffffffff": { "city": "Adaba", "state": "Odisha", "district": "Adava" },
-  "843ce6bffffffff": { "city": "শিলখুড়ি ইউনিয়ন", "state": "Unknown" },
+  "843ce6bffffffff": { "city": "Shilkhuri Union", "state": "Unknown" },
   "843c88bffffffff": {
     "city": "Digha",
     "state": "West Bengal",
@@ -3576,7 +3576,7 @@
   },
   "843c195ffffffff": { "city": "Jhargaon", "state": "West Bengal", "district": "Islampur" },
   "843c915ffffffff": { "city": "Dalaivalasa", "state": "Andhra Pradesh", "district": "Salur" },
-  "843c197ffffffff": { "city": "পশ্চিম ছাতনাই ইউনিয়ন", "state": "Unknown", "pincode": "5350" },
+  "843c197ffffffff": { "city": "Paschim Chhatnai Union", "state": "Unknown", "pincode": "5350" },
   "843db51ffffffff": {
     "city": "Pushkar",
     "state": "Rajasthan",
@@ -4738,7 +4738,7 @@
     "district": "Fazilka Tahsil",
     "pincode": "152123"
   },
-  "84424e7ffffffff": { "city": "شیر شاہ", "state": "Unknown" },
+  "84424e7ffffffff": { "city": "Sher Shah", "state": "Unknown" },
   "843d239ffffffff": { "city": "Daulat Beg Oldi", "state": "Ladakh", "district": "Leh district" },
   "843d229ffffffff": { "city": "Turtuk", "state": "Ladakh", "district": "Leh district" },
   "843d363ffffffff": {
@@ -4807,7 +4807,7 @@
     "district": "Chhatargarh Tehsil"
   },
   "84425dbffffffff": {
-    "city": "گھرسانہ",
+    "city": "Gharsana",
     "state": "Rajasthan",
     "district": "Gharsana Tehsil",
     "pincode": "335711"
@@ -4917,10 +4917,10 @@
     "district": "Lachhmangarh Tehsil",
     "pincode": "332028"
   },
-  "843d36bffffffff": { "city": "خیرووال", "state": "Unknown" },
+  "843d36bffffffff": { "city": "Khairowal", "state": "Unknown" },
   "8442ee3ffffffff": { "city": "Rohilo", "state": "Unknown", "pincode": "69260" },
   "84209b3ffffffff": { "city": "Achoora", "state": "Jammu and Kashmir", "district": "Bandipore" },
-  "843d34dffffffff": { "city": "تیتری نوٹ", "state": "Unknown" },
+  "843d34dffffffff": { "city": "Titrinote", "state": "Unknown" },
   "8442eb7ffffffff": {
     "city": "Ambaji",
     "state": "Gujarat",
@@ -4940,7 +4940,7 @@
   "8442587ffffffff": { "city": "Chakhu", "state": "Rajasthan", "district": "Bap Tehsil" },
   "84425ddffffffff": { "city": "Akasar", "state": "Rajasthan", "district": "Khajuwala Tehsil" },
   "8442517ffffffff": { "city": "Arjana", "state": "Rajasthan", "district": "Jaisalmer Tehsil" },
-  "84209bdffffffff": { "city": "راوٹہ", "state": "Unknown" },
+  "84209bdffffffff": { "city": "Rawta", "state": "Unknown" },
   "84424dbffffffff": {
     "city": "Thatti",
     "state": "Punjab",
@@ -4958,7 +4958,7 @@
   "844251dffffffff": { "city": "Sadhawala", "state": "Rajasthan", "district": "Jaisalmer Tehsil" },
   "843d05dffffffff": { "city": "æ¸©æ³‰", "state": "Unknown" },
   "8442ec9ffffffff": { "city": "Sundra", "state": "Rajasthan", "district": "Gadraroad Tehsil" },
-  "843d009ffffffff": { "city": "日土镇", "state": "Unknown" },
+  "843d009ffffffff": { "city": "Rutog", "state": "Unknown" },
   "843d235ffffffff": { "city": "Mundro", "state": "Ladakh", "district": "Leh district" },
   "843d001ffffffff": { "city": "éƒ½æœ¨å¥‘åˆ—", "state": "Unknown" },
   "8442cd9ffffffff": { "city": "Kotra", "state": "Rajasthan", "district": "Kotra Tehsil" },
@@ -6334,7 +6334,7 @@
     "pincode": "509205"
   },
   "8460a37ffffffff": {
-    "city": "ರಬ್ಬನಹಳ್ಳಿ",
+    "city": "Rabbanhalli",
     "state": "Karnataka",
     "district": "Shahapura taluku",
     "pincode": "585309"
@@ -8287,7 +8287,7 @@
     "pincode": "387335"
   },
   "8442c47ffffffff": {
-    "city": "મુન્દ્રા",
+    "city": "Mundra",
     "state": "Gujarat",
     "district": "Mundra Taluka",
     "pincode": "370421"
@@ -8311,7 +8311,7 @@
     "pincode": "363300"
   },
   "8442c45ffffffff": {
-    "city": "દેઢિયા",
+    "city": "Dedhia",
     "state": "Gujarat",
     "district": "Mandvi Taluka",
     "pincode": "370405"
@@ -8329,7 +8329,7 @@
     "pincode": "382765"
   },
   "8442c41ffffffff": {
-    "city": "સમાંતર",
+    "city": "Samantar",
     "state": "Gujarat",
     "district": "Bhuj Taluka",
     "pincode": "370040"
@@ -8347,7 +8347,7 @@
     "pincode": "382700"
   },
   "8442c55ffffffff": {
-    "city": "ભચાઉ",
+    "city": "Bhachau",
     "state": "Gujarat",
     "district": "Bhachau Taluka",
     "pincode": "370140"
@@ -8371,13 +8371,13 @@
     "pincode": "370140"
   },
   "8442e23ffffffff": {
-    "city": "ગુહાર મોટી",
+    "city": "Guhar Moti",
     "state": "Gujarat",
     "district": "Lakhpat Taluka",
     "pincode": "370627"
   },
   "8442c53ffffffff": {
-    "city": "રાપર",
+    "city": "Rapar",
     "state": "Gujarat",
     "district": "Rapar Taluka",
     "pincode": "370165"
@@ -8481,7 +8481,7 @@
   "8442c29ffffffff": { "city": "Khageshree", "state": "Gujarat", "district": "Kutiyana Taluka" },
   "8442f13ffffffff": { "city": "Lushington Shoal", "state": "Unknown" },
   "8442c49ffffffff": {
-    "city": "ખીરસરા",
+    "city": "Khirsara",
     "state": "Gujarat",
     "district": "Nakhatrana Taluka",
     "pincode": "370620"
@@ -8493,13 +8493,13 @@
     "pincode": "444203"
   },
   "8442c0bffffffff": {
-    "city": "કંડલા",
+    "city": "Kandla",
     "state": "Gujarat",
     "district": "Gandhidham Taluka",
     "pincode": "370200"
   },
   "8442c19ffffffff": {
-    "city": "આડેસર",
+    "city": "Adesar",
     "state": "Gujarat",
     "district": "Rapar Taluka",
     "pincode": "370155"
@@ -8528,7 +8528,7 @@
     "district": "Abdasa Taluka"
   },
   "8442c59ffffffff": {
-    "city": "ધોળાવીરા",
+    "city": "Dholavira",
     "state": "Gujarat",
     "district": "Bhachau Taluka",
     "pincode": "370165"
@@ -8546,19 +8546,19 @@
     "pincode": "361350"
   },
   "8442c4bffffffff": {
-    "city": "નીચેના",
+    "city": "Nichena",
     "state": "Gujarat",
     "district": "Nakhatrana Taluka",
     "pincode": "370001"
   },
   "8442c09ffffffff": {
-    "city": "ગાંધીધામ",
+    "city": "Gandhidham",
     "state": "Gujarat",
     "district": "Gandhidham Taluka",
     "pincode": "370210"
   },
   "8442c5dffffffff": {
-    "city": "વાળ",
+    "city": "Val",
     "state": "Gujarat",
     "district": "Bhuj Taluka",
     "pincode": "370510"
@@ -8685,13 +8685,13 @@
     "pincode": "382463"
   },
   "8442e35ffffffff": {
-    "city": "ભાગાડીઓ મોટા",
+    "city": "Bhagadiyo Mota",
     "state": "Gujarat",
     "district": "Bhuj Taluka",
     "pincode": "370001"
   },
   "8442c5bffffffff": {
-    "city": "રતનપર",
+    "city": "Ratanpar",
     "state": "Gujarat",
     "district": "Bhachau Taluka",
     "pincode": "370165"
@@ -9123,8 +9123,8 @@
     "pincode": "752113"
   },
   "843c5e1ffffffff": { "city": "Pareng", "state": "Unknown", "district": "Aalo HQ" },
-  "843c595ffffffff": { "city": "东村", "state": "Unknown", "district": "Walong Circle" },
-  "843c589ffffffff": { "city": "安古林", "state": "Unknown", "district": "Anelih" },
+  "843c595ffffffff": { "city": "Dong", "state": "Unknown", "district": "Walong Circle" },
+  "843c589ffffffff": { "city": "Angulin", "state": "Unknown", "district": "Anelih" },
   "843c5c5ffffffff": { "city": "Grage", "state": "Unknown", "district": "Jengging Circle" },
   "843c58bffffffff": { "city": "ä¸”å‚é‡Œ", "state": "Unknown", "district": "Etalin Circle" },
   "843c5c1ffffffff": {
@@ -9133,10 +9133,10 @@
     "district": "Tuting ADC",
     "pincode": "791105"
   },
-  "843c5d1ffffffff": { "city": "布瑞尼", "state": "Unknown", "district": "Anini Circle" },
+  "843c5d1ffffffff": { "city": "Buruini", "state": "Unknown", "district": "Anini Circle" },
   "843ce8dffffffff": { "city": "Karbi Anglong", "state": "Assam", "district": "Diphu" },
   "843c5bdffffffff": { "city": "TirÄp", "state": "Unknown", "district": "Miao ADC" },
-  "843c521ffffffff": { "city": "旁马", "state": "Unknown", "district": "Thembang Circle" },
+  "843c521ffffffff": { "city": "Pangma", "state": "Unknown", "district": "Thembang Circle" },
   "843c517ffffffff": { "city": "Upper Subansiri", "state": "Unknown", "district": "Taliha ADC" },
   "843c535ffffffff": { "city": "Seppa", "state": "Unknown", "district": "Seppa HQ" },
   "843cc0dffffffff": {
@@ -9151,15 +9151,15 @@
     "district": "Chiephobozou",
     "pincode": "797004"
   },
-  "843c5ebffffffff": { "city": "昔拔布木", "state": "Unknown", "district": "Katan Circle" },
+  "843c5ebffffffff": { "city": "Sibabum", "state": "Unknown", "district": "Katan Circle" },
   "843c531ffffffff": { "city": "Kikum", "state": "Unknown", "district": "Yangte Circle" },
   "843c5e9ffffffff": { "city": "West Siang", "state": "Unknown", "district": "Kaying EAC" },
   "843c52dffffffff": { "city": "Tawang", "state": "Unknown", "district": "Tawang Circle" },
-  "843c529ffffffff": { "city": "邦嘎江寺", "state": "Unknown", "district": "Jang ADC" },
+  "843c529ffffffff": { "city": "Bangajang Monastery", "state": "Unknown", "district": "Jang ADC" },
   "843c567ffffffff": { "city": "Lumpo", "state": "Unknown", "district": "Zemithang Circle" },
   "843c0a1ffffffff": { "city": "Changgu", "state": "Sikkim", "district": "Gangtok subdivision" },
   "843c0a9ffffffff": { "city": "Lachen", "state": "Sikkim", "district": "Chungthang" },
-  "843c5cdffffffff": { "city": "邦勾", "state": "Unknown", "district": "Migging Circle" },
+  "843c5cdffffffff": { "city": "Banggou", "state": "Unknown", "district": "Migging Circle" },
   "843c513ffffffff": { "city": "Mechuka", "state": "Unknown", "district": "Mechuka ADC" },
   "843cec3ffffffff": {
     "city": "Bokakhat",
@@ -9168,7 +9168,7 @@
     "pincode": "785612"
   },
   "843c5c7ffffffff": {
-    "city": "坚更",
+    "city": "Jengging",
     "state": "Unknown",
     "district": "Jengging Circle",
     "pincode": "791002"
@@ -9217,18 +9217,18 @@
   },
   "843cdcbffffffff": { "city": "Lopu", "state": "Mizoram", "district": "Tipa" },
   "843cc37ffffffff": { "city": "Chakhei", "state": "Mizoram", "district": "Tipa" },
-  "843c511ffffffff": { "city": "乃昌工", "state": "Unknown", "district": "Mechuka ADC" },
+  "843c511ffffffff": { "city": "Naichanggong", "state": "Unknown", "district": "Mechuka ADC" },
   "843c539ffffffff": { "city": "Koloriang", "state": "Unknown", "district": "Koloriang HQ" },
   "843c515ffffffff": { "city": "Gelinceniak", "state": "Unknown", "district": "Limeking Circle" },
   "843c51bffffffff": { "city": "æ‰“å", "state": "Unknown", "district": "Monigong EAC" },
   "843c503ffffffff": { "city": "Redding", "state": "Unknown", "district": "Taksing Circle" },
   "843c5edffffffff": { "city": "Unknown", "state": "Unknown", "district": "Giba Circle" },
-  "843c53bffffffff": { "city": "谬吉奈吉", "state": "Unknown", "district": "Giba Circle" },
+  "843c53bffffffff": { "city": "Miujinaiji", "state": "Unknown", "district": "Giba Circle" },
   "843c583ffffffff": { "city": "Chaglagam", "state": "Unknown", "district": "Chaglagam Circle" },
   "843c507ffffffff": { "city": "Unknown", "state": "Unknown", "district": "Sarli Circle" },
   "843c53dffffffff": { "city": "Jayang Bagang", "state": "Unknown", "district": "Chayangtajo ADC" },
   "843c5c3ffffffff": { "city": "Unknown", "state": "Unknown", "district": "Mipi Circle" },
-  "843c5d5ffffffff": { "city": "马弄", "state": "Unknown", "district": "Mipi Circle" },
+  "843c5d5ffffffff": { "city": "Manong", "state": "Unknown", "district": "Mipi Circle" },
   "843c5a7ffffffff": { "city": "Ranglum", "state": "Unknown", "district": "Changlang HQ" },
   "843c5b9ffffffff": { "city": "Supnung", "state": "Unknown", "district": "Manchal Circle" },
   "843c5bbffffffff": { "city": "ç½—å¡”", "state": "Unknown", "district": "Hawai HQ" },
@@ -9242,9 +9242,9 @@
   "843c59dffffffff": { "city": "Fishtail - II", "state": "Unknown" },
   "843c5ddffffffff": { "city": "Yongyap Do campsite", "state": "Unknown" },
   "843c427ffffffff": { "city": "Unknown", "state": "Unknown" },
-  "843cc61ffffffff": { "city": "চৌদ্দগ্রাম", "state": "Unknown", "pincode": "3550" },
+  "843cc61ffffffff": { "city": "Chauddagram", "state": "Unknown", "pincode": "3550" },
   "843c5b5ffffffff": { "city": "ဂီတော", "state": "Unknown" },
-  "843c0e3ffffffff": { "city": "若木新村", "state": "Unknown" },
+  "843c0e3ffffffff": { "city": "Ruomu New Village", "state": "Unknown" },
   "843c5d7ffffffff": { "city": "Barchali", "state": "Unknown", "district": "Etalin Circle" },
   "843ceb5ffffffff": { "city": "Molvailup", "state": "Manipur", "district": "Kamjong subdivision" },
   "843c0e7ffffffff": { "city": "Thangu", "state": "Sikkim", "district": "Chungthang" },
