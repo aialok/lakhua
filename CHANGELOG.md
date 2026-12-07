@@ -13,6 +13,9 @@ and versioning follows [Semantic Versioning](https://semver.org/).
 ### Changed
 - _No changes yet._
 
+### Fixed
+- Go: data files are embedded with `go:embed`. `Geocode` no longer returns `nil` in binaries built with `-trimpath` or run without the Go module cache, such as multi-stage Docker images.
+
 ## [1.0.0] - 2026-02-21
 
 ### Added

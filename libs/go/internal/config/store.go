@@ -2,7 +2,8 @@ package config
 
 import (
 	"encoding/json"
-	"os"
+
+	"github.com/aialok/lakhua/libs/go/data"
 )
 
 type LocationDetails struct {
@@ -15,12 +16,7 @@ type LocationDetails struct {
 type ReverseGeoStore map[string]LocationDetails
 
 func ReadReverseGeoStore(resolution int) ReverseGeoStore {
-	filePath := DataFilePath(resolution)
-	if _, err := os.Stat(filePath); err != nil {
-		return ReverseGeoStore{}
-	}
-
-	raw, err := os.ReadFile(filePath)
+	raw, err := data.FS.ReadFile(DataFileName(resolution))
 	if err != nil {
 		return ReverseGeoStore{}
 	}

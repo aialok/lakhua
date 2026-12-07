@@ -109,3 +109,15 @@ func TestGeocodeCoordinatesValidation(t *testing.T) {
 		t.Fatal("expected nil for invalid coordinates")
 	}
 }
+
+func TestGeocodeBundledData(t *testing.T) {
+	teardownTestStores()
+
+	result := Geocode(12.9716, 77.5946, nil)
+	if result == nil {
+		t.Fatal("expected bundled data to resolve Bengaluru")
+	}
+	if result.City != "Bengaluru" || result.State != "Karnataka" {
+		t.Fatalf("unexpected result: %+v", result)
+	}
+}
