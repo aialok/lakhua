@@ -179,7 +179,7 @@ Coverage is not exhaustive — rural or remote areas may return `null`.
 
 - JavaScript SDK: Node.js and Bun (requires local filesystem access for packaged data)
 - Python SDK: CPython 3.8+
-- Go SDK: Go 1.21+
+- Go SDK: Go 1.24+, pure Go (no cgo or C toolchain; builds with `CGO_ENABLED=0`)
 
 <!-- ## Benchmarking
 
