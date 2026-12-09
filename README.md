@@ -187,7 +187,6 @@ Performance benchmarks are meaningful only with your deployment profile (CPU, ru
 
 - JavaScript perf test: `libs/javascript/test/performance.test.ts`
 - Python perf test: `libs/python/tests/test_performance.py`
-- Go microbench file placeholder: `benchmarks/go/benchmark_test.go`
 
 Use these as a starting point and publish numbers with machine/runtime details for fair comparison. -->
 
