@@ -9,12 +9,10 @@ package lakhua
 import (
 	"fmt"
 	"math"
-	"sync"
+	"strconv"
 	"time"
 
-	"github.com/aialok/lakhua/libs/go/internal/config"
-	"github.com/aialok/lakhua/libs/go/internal/loader"
-	h3 "github.com/uber/h3-go/v3"
+	h3 "github.com/uber/h3-go/v4"
 )
 
 type LocationDetails struct {
@@ -36,166 +34,137 @@ type GeocodeOptions struct {
 	Debug      bool
 }
 
-type ReverseGeoDataLoader struct {
-	impl *loader.DataLoader
-}
-
 type ReverseGeocoder struct {
 	dataLoader *ReverseGeoDataLoader
 }
 
 var (
-	defaultDataLoaderOnce sync.Once
-	defaultDataLoader     *ReverseGeoDataLoader
-	defaultGeocoderOnce   sync.Once
-	defaultGeocoder       *ReverseGeocoder
+	defaultDataLoader = &ReverseGeoDataLoader{cache: &storeCache{}}
+	defaultGeocoder   = &ReverseGeocoder{dataLoader: defaultDataLoader}
 )
 
 func GetDataLoader() *ReverseGeoDataLoader {
-	defaultDataLoaderOnce.Do(func() {
-		defaultDataLoader = &ReverseGeoDataLoader{impl: loader.GetDefault()}
-	})
 	return defaultDataLoader
 }
 
 func GetGeocoder() *ReverseGeocoder {
-	defaultGeocoderOnce.Do(func() {
-		defaultGeocoder = &ReverseGeocoder{dataLoader: GetDataLoader()}
-	})
 	return defaultGeocoder
 }
 
 func Geocode(lat float64, lon float64, options *GeocodeOptions) *GeocodeResult {
-	return GetGeocoder().Geocode(lat, lon, options)
+	return defaultGeocoder.Geocode(lat, lon, options)
 }
 
 func GeocodeH3(h3Index string, options *GeocodeOptions) *GeocodeResult {
-	return GetGeocoder().GeocodeH3(h3Index, options)
+	return defaultGeocoder.GeocodeH3(h3Index, options)
 }
 
-func (d *ReverseGeoDataLoader) SetStoresForTesting(stores map[int]map[string]LocationDetails) {
-	converted := make(map[int]config.ReverseGeoStore)
-	for res, store := range stores {
-		convertedStore := make(config.ReverseGeoStore)
-		for key, value := range store {
-			convertedStore[key] = config.LocationDetails{
-				City:     value.City,
-				State:    value.State,
-				District: value.District,
-				Pincode:  value.Pincode,
-			}
-		}
-		converted[res] = convertedStore
+func (g *ReverseGeocoder) Geocode(lat float64, lon float64, options *GeocodeOptions) *GeocodeResult {
+	if math.IsNaN(lat) || math.IsNaN(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180 {
+		return nil
 	}
-	d.impl.SetStoresForTesting(converted)
-}
 
-func (d *ReverseGeoDataLoader) ClearStoreCache() {
-	d.impl.ClearStoreCache()
+	s := newSettings(options)
+	cell, err := h3.LatLngToCell(h3.NewLatLng(lat, lon), s.resolution)
+	if err != nil {
+		if s.debug {
+			fmt.Printf("[lakhua][debug] h3 conversion failed: %v\n", err)
+		}
+		return nil
+	}
+	return g.lookup(cell, s)
 }
 
 func (g *ReverseGeocoder) GeocodeH3(h3Index string, options *GeocodeOptions) *GeocodeResult {
-	opts := normalizeOptions(options)
-	index := h3.FromString(h3Index)
-	if !h3.IsValid(index) {
-		if opts.Debug {
+	s := newSettings(options)
+	raw, err := strconv.ParseUint(h3Index, 16, 64)
+	cell := h3.Cell(raw)
+	if err != nil || !cell.IsValid() {
+		if s.debug {
 			fmt.Println("[lakhua][debug] invalid h3 index provided")
 		}
 		return nil
 	}
+	return g.lookup(cell, s)
+}
 
-	startedAt := time.Now()
-	inputResolution := h3.Resolution(index)
-	startResolution := config.ClampResolution(inputResolution)
-	endResolution := startResolution
-	if fallbackEnabled(opts) {
-		endResolution = config.MinResolution
+func (g *ReverseGeocoder) lookup(cell h3.Cell, s settings) *GeocodeResult {
+	var startedAt time.Time
+	if s.debug {
+		startedAt = time.Now()
+	}
+	start := min(cell.Resolution(), maxResolution)
+	end := max(start, minResolution)
+	if s.fallback {
+		end = minResolution
 	}
 
-	for resolution := startResolution; resolution >= endResolution; resolution-- {
-		candidate := index
-		if resolution != inputResolution {
-			candidate = h3.ToParent(index, resolution)
+	for res := start; res >= end; res-- {
+		candidate, err := cell.Parent(res)
+		if err != nil {
+			return nil
 		}
-		candidateString := h3.ToString(candidate)
-		store := g.dataLoader.impl.LoadResolutionStore(resolution, opts.Debug)
+		key := candidate.String()
+		store := g.dataLoader.store(res, s.debug)
 
-		lookupStartedAt := time.Now()
-		match, ok := store[candidateString]
-		if opts.Debug {
-			fmt.Printf("[lakhua][debug] lookup key %s in r%d took %.3fms\n", candidateString, resolution, time.Since(lookupStartedAt).Seconds()*1000)
+		var lookupStartedAt time.Time
+		if s.debug {
+			lookupStartedAt = time.Now()
+		}
+		match, ok := store[key]
+		if s.debug {
+			fmt.Printf("[lakhua][debug] lookup key %s in r%d took %.3fms\n", key, res, time.Since(lookupStartedAt).Seconds()*1000)
+		}
+		if !ok {
+			continue
 		}
 
-		if ok {
-			if opts.Debug {
-				fmt.Printf("[lakhua][debug] match found in %.3fms\n", time.Since(startedAt).Seconds()*1000)
-			}
-			return &GeocodeResult{
-				LocationDetails: LocationDetails{
-					City:     match.City,
-					State:    match.State,
-					District: match.District,
-					Pincode:  match.Pincode,
-				},
-				MatchedH3:         candidateString,
-				MatchedResolution: resolution,
-			}
+		if s.debug {
+			fmt.Printf("[lakhua][debug] match found in %.3fms\n", time.Since(startedAt).Seconds()*1000)
+		}
+		return &GeocodeResult{
+			LocationDetails: LocationDetails{
+				City:     match.City,
+				State:    match.State,
+				District: cloneString(match.District),
+				Pincode:  cloneString(match.Pincode),
+			},
+			MatchedH3:         key,
+			MatchedResolution: res,
 		}
 	}
 
-	if opts.Debug {
+	if s.debug {
 		fmt.Printf("[lakhua][debug] no match found in %.3fms\n", time.Since(startedAt).Seconds()*1000)
 	}
 	return nil
 }
 
-func (g *ReverseGeocoder) Geocode(lat float64, lon float64, options *GeocodeOptions) *GeocodeResult {
-	if math.IsNaN(lat) || math.IsNaN(lon) || math.IsInf(lat, 0) || math.IsInf(lon, 0) {
-		return nil
-	}
-	if lat < -90 || lat > 90 || lon < -180 || lon > 180 {
-		return nil
-	}
-
-	opts := normalizeOptions(options)
-	resolution := opts.Resolution
-	index := h3.FromGeo(h3.GeoCoord{Latitude: lat, Longitude: lon}, resolution)
-	return g.GeocodeH3(h3.ToString(index), opts)
+type settings struct {
+	resolution int
+	fallback   bool
+	debug      bool
 }
 
-func normalizeOptions(options *GeocodeOptions) *GeocodeOptions {
+func newSettings(options *GeocodeOptions) settings {
+	s := settings{resolution: defaultResolution, fallback: true}
 	if options == nil {
-		return &GeocodeOptions{
-			Resolution: config.DefaultResolution,
-			Fallback:   boolPtr(true),
-			Debug:      false,
-		}
+		return s
 	}
-
-	resolution := options.Resolution
-	if resolution == 0 {
-		resolution = config.DefaultResolution
+	if options.Resolution != 0 {
+		s.resolution = max(minResolution, min(maxResolution, options.Resolution))
 	}
-	resolution = config.ClampResolution(resolution)
-
-	var fallback *bool
-	if options.Fallback == nil {
-		fallback = boolPtr(true)
-	} else {
-		fallback = options.Fallback
+	if options.Fallback != nil {
+		s.fallback = *options.Fallback
 	}
-
-	return &GeocodeOptions{
-		Resolution: resolution,
-		Fallback:   fallback,
-		Debug:      options.Debug,
-	}
+	s.debug = options.Debug
+	return s
 }
 
-func fallbackEnabled(options *GeocodeOptions) bool {
-	return options.Fallback == nil || *options.Fallback
-}
-
-func boolPtr(v bool) *bool {
+func cloneString(s *string) *string {
+	if s == nil {
+		return nil
+	}
+	v := *s
 	return &v
 }
