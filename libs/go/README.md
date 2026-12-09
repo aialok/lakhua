@@ -10,7 +10,8 @@ Sub-millisecond reverse geocoding for India. Runs entirely in-memory — zero AP
 - 📍 converts `lat, lon` to `City`, `State`, optional `District` and `Pincode`
 - 🔢 supports direct H3 index lookup via `GeocodeH3()`
 - ↩️ parent-cell fallback (`resolution 5 → 4`) when exact cell has no data
-- ⚡ data loaded once per process using `sync.Once` — all subsequent lookups are in-memory map reads
+- ⚡ data loaded once per process on first lookup, then every lookup is an in-memory map read
+- 🐹 pure Go: no cgo, no C toolchain. Builds with `CGO_ENABLED=0` for scratch or distroless images
 - 🐛 optional debug mode traces load time and per-lookup timing
 
 ## Installation
@@ -18,6 +19,8 @@ Sub-millisecond reverse geocoding for India. Runs entirely in-memory — zero AP
 ```bash
 go get github.com/aialok/lakhua/libs/go
 ```
+
+Requires Go 1.24+.
 
 > The geographic data files are bundled with the module — nothing to configure manually.
 
@@ -134,15 +137,31 @@ result := lakhua.Geocode(28.6139, 77.2090, &lakhua.GeocodeOptions{
 
 ## Performance
 
-- Data is loaded into memory once on first call (using `sync.Once`).
+- Data is loaded into memory once on first call. Call `Geocode` once at startup to keep that cost off the first request.
 - Each lookup is a single map read — typically < 1ms.
 - With fallback enabled, up to 2 map reads (resolution 5, then 4).
+
+## Docker
+
+No C toolchain is needed, so a static binary on a minimal base image works:
+
+```dockerfile
+FROM golang:1.24-alpine AS build
+WORKDIR /src
+COPY . .
+RUN CGO_ENABLED=0 go build -trimpath -o /out/app .
+
+FROM gcr.io/distroless/static-debian12:nonroot
+COPY --from=build /out/app /app
+ENTRYPOINT ["/app"]
+```
 
 ## Development
 
 ```bash
-go test ./...
 go vet ./...
+go test -race ./...
+CGO_ENABLED=0 go test ./...
 ```
 
 ## License

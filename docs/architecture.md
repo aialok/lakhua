@@ -38,9 +38,9 @@
   - `data_loader.py` cache + loading
   - `constants.py` resolutions and file access
 - Go: `libs/go`
-  - `lakhua.go` public API + lookup orchestration
-  - `internal/loader/loader.go` cache + loading
-  - `internal/config/constants.go` resolutions and file access
+  - `lakhua.go` public API + lookup logic
+  - `store.go` embedded data, cache + loading
+  - `data/` JSON stores embedded with `go:embed`
 
 ## Cross-language contract
 
